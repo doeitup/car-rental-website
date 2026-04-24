@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — DriveElite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.php" class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 6h8l2 4H6L8 6z"/>
+        <rect x="2" y="10" width="20" height="6" rx="2"/>
+        <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+      </svg>
+      DriveElite
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.php">Home</a></li>
+      <li><a href="login.html" class="active">Login</a></li>
+      <li><a href="register.html" class="btn-nav">Register</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── AUTH PAGE ── -->
+<main class="auth-page" style="padding-top: var(--nav-h);">
+
+  <!-- Left Panel -->
+  <div class="auth-left">
+  <div class="auth-left-bg"></div>
+ 
+
+    <div class="auth-left-content">
+      <div class="auth-left-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 6h8l2 4H6L8 6z"/>
+          <rect x="2" y="10" width="20" height="6" rx="2"/>
+          <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+        </svg>
+      </div>
+      <h2>Welcome Back</h2>
+      <p>Sign in to access your bookings and explore our premium fleet.</p>
+      <ul class="auth-feature-list">
+        <li>View & manage all your bookings</li>
+        <li>Book from 50+ premium vehicles</li>
+        <li>Instant booking confirmation</li>
+        <li>24/7 customer support</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Right Panel — Form -->
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <h1 class="auth-title">Sign In</h1>
+      <p class="auth-subtitle">
+        Don't have an account? <a href="register.html">Create one free</a>
+      </p>
+
+      <!-- Server-side alert placeholder (rendered by PHP session) -->
+      <div id="serverAlert"></div>
+
+      <div id="formAlert" style="display:none;"></div>
+
+      <form id="loginForm" action="login_handler.php" method="POST" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px;">
+          Sign In
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <a href="register.html" class="btn btn-ghost btn-full">Create a new account</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Read PHP session errors passed via URL param (simple approach for pure HTML)
+  // For full session flash messages, this page can be converted to login.php
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('error')) {
+    const div = document.getElementById('formAlert');
+    div.className = 'alert alert-error';
+    div.textContent = decodeURIComponent(params.get('error'));
+    div.style.display = 'flex';
+  }
+
+  // Frontend validation
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const div = document.getElementById('formAlert');
+    const errors = [];
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Please enter a valid email address.');
+    if (!password) errors.push('Password is required.');
+
+    if (errors.length) {
+      e.preventDefault();
+      div.className = 'alert alert-error';
+      div.innerHTML = '<div><strong>Please fix the following:</strong><ul>' + errors.map(e => `<li>${e}</li>`).join('') + '</ul></div>';
+      div.style.display = 'flex';
+    }
+  });
+</script>
+</body>
+</html>

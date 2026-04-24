@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — DriveElite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.php" class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 6h8l2 4H6L8 6z"/>
+        <rect x="2" y="10" width="20" height="6" rx="2"/>
+        <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+      </svg>
+      DriveElite
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.php">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="register.html" class="btn-nav active">Register</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── AUTH PAGE ── -->
+<main class="auth-page" style="padding-top: var(--nav-h);">
+
+  <!-- Left Panel -->
+  <div class="auth-left">
+    <div class="auth-left-bg"></div>
+    <div class="auth-left-content">
+      <div class="auth-left-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+      </div>
+      <h2>Join DriveElite</h2>
+      <p>Create your account in seconds and start booking premium vehicles today.</p>
+      <ul class="auth-feature-list">
+        <li>Free to register — no credit card needed</li>
+        <li>Access to 50+ premium cars</li>
+        <li>Manage bookings from your dashboard</li>
+        <li>Transparent pricing, no hidden fees</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Right Panel — Form -->
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-subtitle">
+        Already have an account? <a href="login.html">Sign in</a>
+      </p>
+
+      <div id="formAlert" style="display:none;"></div>
+
+      <form id="registerForm" action="register_handler.php" method="POST" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            class="form-control"
+            placeholder="John Doe"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Min. 6 characters"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirm_password">Confirm Password</label>
+            <input
+              type="password"
+              id="confirm_password"
+              name="confirm_password"
+              class="form-control"
+              placeholder="Repeat password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px;">
+          Create My Account
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <p style="font-size:0.78rem; color:var(--muted); text-align:center; margin-top:14px;">
+          By registering you agree to our Terms of Service and Privacy Policy.
+        </p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    const name     = document.getElementById('name').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const pass     = document.getElementById('password').value;
+    const confirm  = document.getElementById('confirm_password').value;
+    const div      = document.getElementById('formAlert');
+    const errors   = [];
+
+    if (!name || name.length < 2)          errors.push('Name must be at least 2 characters.');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Please enter a valid email.');
+    if (!pass || pass.length < 6)          errors.push('Password must be at least 6 characters.');
+    if (pass !== confirm)                   errors.push('Passwords do not match.');
+
+    if (errors.length) {
+      e.preventDefault();
+      div.className = 'alert alert-error';
+      div.innerHTML = '<div><strong>Please fix the following:</strong><ul>' + errors.map(e => `<li>${e}</li>`).join('') + '</ul></div>';
+      div.style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+</script>
+</body>
+</html>
